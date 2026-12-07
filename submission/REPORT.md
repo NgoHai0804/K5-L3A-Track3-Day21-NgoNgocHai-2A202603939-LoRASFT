@@ -1,7 +1,7 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: Ngô Ngọc Hải · Máy: Colab T4 · Adapter: live do nhóm train (`adapters/free-lora`)
-Đường: tự do — dữ liệu của nhóm (`examples/free/orders.jsonl` → `data/custom/`) · Model: Qwen/Qwen3-0.6B
+Nhóm: Ngô Ngọc Hải · Máy: CPU (Windows + WSL Ubuntu cho llama.cpp) · Adapter: live do tôi train (`adapters/free-lora`)
+Đường: tự do — dữ liệu của tôi (`examples/free/orders.jsonl` → `data/custom/`) · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3A-Track3-Day21-NgoNgocHai-2A202603939-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
 Link adapter / GGUF: `<dán link Google Drive hoặc Hugging Face ở đây>` · Công cụ AI đã dùng: Claude (Kilo)
 
@@ -9,7 +9,7 @@ Link adapter / GGUF: `<dán link Google Drive hoặc Hugging Face ở đây>` ·
 Loss chỉ rơi vào **câu trả lời cuối cùng** của model: đúng phần JSON đáp án + token kết thúc `<|im_end|>` (37/122 token ở dòng mẫu; ~30.8% trên toàn tập). System prompt và tin nhắn người dùng chỉ là context, model đọc nhưng không bị chấm. Dữ liệu đường tự do không có lượt tool nên không observation nào mang loss; benchmark held-out thật (overlap exact/near/group = 0/0/0).
 
 ## 2 · Train
-Config: r=16, α=32, target all-linear, lr 2e-4, 1 epoch · rows: 210 · thời gian: ~1 phút (T4).
+Config: r=16, α=32, target all-linear, lr 2e-4, 1 epoch · rows: 210 · thời gian: ~27 phút (CPU, batch 1).
 Loss tụt rất nhanh (về ~0.0001) vì tập nhỏ và dễ, nhưng **loss thấp không nói model làm đúng task** — nó chỉ nói model khớp đúng câu trả lời trong train. Phải sang bước 3 đo pass^k trên dev mới biết.
 
 ## 3 · Base vs adapted trên cùng dev benchmark item IDs (k = 3)
@@ -36,4 +36,4 @@ Quantize (Q8_0, Q4_K_M) **không làm mất điểm**: pass^k giữ nguyên 0.93
 Ghi chú kỹ thuật: llama.cpp bị Windows Application Control policy chặn chạy trực tiếp, nên phần quantize + serve chạy trong **WSL (Ubuntu)**; driver eval vẫn chạy trên Python của repo.
 
 ## 5 · Điều chúng tôi chưa chắc
-Dataset tự sinh nhỏ và rất "sạch" (240 ví dụ, dev chỉ 30 item), nên 0.93 so với 0.87 là khoảng cách nhỏ trên một mẫu nhỏ — chưa chắc giữ nguyên nếu mở rộng dữ liệu. Chỉ chạy k=3, một seed, một lần train; chưa quét rank/learning rate. Scorer `json` có điểm mù (số vs chuỗi, cho phép key thừa) như đã ghi ở `DATA_CARD.md`. Adapter và GGUF cần upload lên Drive/HF và dán link còn thiếu ở đầu báo cáo.
+Dataset tự sinh nhỏ và rất "sạch" (240 ví dụ, dev chỉ 30 item), nên 0.93 so với 0.90 là khoảng cách nhỏ trên một mẫu nhỏ — chưa chắc giữ nguyên nếu mở rộng dữ liệu. Chỉ chạy k=3, một seed, một lần train; chưa quét rank/learning rate. Scorer `json` có điểm mù (số vs chuỗi, cho phép key thừa) như đã ghi ở `DATA_CARD.md`. Adapter và GGUF cần upload lên Drive/HF và dán link còn thiếu ở đầu báo cáo.

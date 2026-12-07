@@ -13,5 +13,5 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 ## NgoNgocHai-2A202603939
 
 - Checkpoint đã làm: CP1, CP2, CP3, CP4
-- Đã làm gì: dựng và chạy đường tự do trên `examples/free/orders.jsonl` (tách train/dev theo group), audit mask trước khi train, train LoRA free-lora trên Colab T4, so sánh base (prompt few tốt nhất) với adapted trên cùng 30 dev item, và export GGUF (f16/Q8_0/Q4_K_M) rồi chạy lại dev slice để kiểm tra round-trip.
+- Đã làm gì: dựng và chạy đường tự do trên `examples/free/orders.jsonl` (tách train/dev theo group), audit mask trước khi train, train LoRA `free-lora` trên CPU (Windows), so sánh base (prompt few tốt nhất) với adapted trên cùng 30 dev item, và export GGUF (f16/Q8_0/Q4_K_M) bằng llama.cpp trong WSL rồi chạy lại dev slice để kiểm tra round-trip.
 - Đóng góp: 100%
