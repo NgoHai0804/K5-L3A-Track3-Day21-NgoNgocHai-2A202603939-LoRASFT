@@ -2,7 +2,7 @@
 
 Nhóm: Ngô Ngọc Hải · Máy: CPU (Windows + WSL Ubuntu cho llama.cpp) · Adapter: live do tôi train (`adapters/free-lora`)
 Đường: tự do — dữ liệu của tôi (`examples/free/orders.jsonl` → `data/custom/`) · Model: Qwen/Qwen3-0.6B
-Repo: K5-L3A-Track3-Day21-NgoNgocHai-2A202603939-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
+Repo: K5-L3B-Track3-Day21-NgoNgocHai-2A202603939-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
 Link adapter / GGUF: không host — file nằm trong working tree (`adapters/free-lora`, `out/custom-{f16,Q8_0,Q4_K_M}.gguf`), `.gitignore` loại vì nặng · Công cụ AI đã dùng: Claude (Kilo)
 
 ## 1 · Mask audit

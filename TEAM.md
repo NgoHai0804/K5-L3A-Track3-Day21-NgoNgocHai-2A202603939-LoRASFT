@@ -1,10 +1,10 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: bài cá nhân (nhóm 1 người) · Lớp: L3A · Repo: K5-L3A-Track3-Day21-NgoNgocHai-2A202603939-LoRASFT
+Tên nhóm: bài cá nhân (nhóm 1 người) · Lớp: L3B · Repo: K5-L3B-Track3-Day21-NgoNgocHai-2A202603939-LoRASFT
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Ngô Ngọc Hải (bài cá nhân) | 2A202603939 | làm toàn bộ CP1–CP4 | chưa |
+| 1 | Ngô Ngọc Hải (bài cá nhân) | 2A202603939 | làm toàn bộ CP1–CP4 | rồi |
 
 # Cá nhân
 

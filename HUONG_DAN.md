@@ -262,7 +262,7 @@ prebuilt. Port mặc định **8090** (thêm `--port` nếu bận; Colab thườ
 
 **Bài cá nhân:** `K5-<L3A|L3B>-Track3-Day21-HoTen-MSSV-LoRASFT`
 
-- [ ] Tên repo đúng mẫu (repo hiện tại: `K5-L3A-Track3-Day21-NgoNgocHai-2A202603939-LoRASFT` → khớp mẫu cá nhân)
+- [ ] Tên repo đúng mẫu (repo hiện tại: `K5-L3B-Track3-Day21-NgoNgocHai-2A202603939-LoRASFT` → khớp mẫu cá nhân)
 - [ ] Repo **public**, hoặc **private + mời GV/TA**
 
 ### E2. Cấu trúc nộp
